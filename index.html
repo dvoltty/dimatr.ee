@@ -19,7 +19,8 @@ section.content{padding:88px 0}.section-head{max-width:720px;margin-bottom:32px}
 footer{background:#061725;color:#aebfcd;padding:30px 0}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:12px}.foot strong{color:white}
 @media(max-width:850px){.nav{display:none;position:absolute;top:78px;left:0;right:0;background:#0b263a;padding:20px;flex-direction:column;align-items:flex-start}.nav.open{display:flex}.menu{display:block}.bar>.nav-cta{display:none}.hero-grid{grid-template-columns:1fr;padding:60px 0}.hero-visual{min-height:310px}.ecosystem-art{width:290px}.slide{padding:38px 32px;grid-template-columns:1fr .65fr}.art-icon{width:160px;height:160px;font-size:70px}.platform-grid{grid-template-columns:repeat(2,1fr)}.purpose-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:580px){.wrap{width:calc(100% - 30px)}.hero h1{font-size:46px}.hero p{font-size:15px}.hero-grid{padding:52px 0}.hero-visual{min-height:260px}.ecosystem-art{width:235px}.node{width:48px;height:48px;font-size:20px}.tree-core{width:85px;height:85px;font-size:44px}.trust-in{gap:12px}.trust span{font-size:8px}.content{padding:65px 0!important}.slide{grid-template-columns:1fr;padding:30px 24px 76px;gap:8px}.slide-art{min-height:130px;grid-row:1}.art-icon{width:115px;height:115px;font-size:53px}.slide h3{font-size:32px}.slide p{font-size:13px}.slider-controls{right:16px;bottom:15px}.platform-grid,.purpose-grid{grid-template-columns:1fr}.platform{min-height:0}.cta{padding:30px 24px;flex-direction:column;align-items:flex-start}}
-</style></head>
+</style><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#176d5a"><link rel="icon" type="image/svg+xml" href="./app-icon.svg"><link rel="apple-touch-icon" href="./app-icon.svg"><link rel="stylesheet" href="https://dvoltty.github.io/dvoltty-creative-studio/site-features.css">
+</head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="#"><span class="brand-icon">🌳</span><span>DIMA TREES<small>THE DIMA DIGITAL ECOSYSTEM</small></span></a><nav class="nav" id="nav"><a href="#showcase">Discover</a><a href="#platforms">Our platforms</a><a href="#about">About DIMA</a></nav><a class="nav-cta" href="#platforms">Explore all platforms ↗</a><button class="menu" id="menu" aria-label="Toggle navigation">☰</button></div></header>
 <main>
@@ -55,4 +56,5 @@ document.getElementById('slider').addEventListener('mouseenter',()=>clearInterva
 document.getElementById('menu').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
 document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
 document.getElementById('year').textContent=new Date().getFullYear();
-</script></body></html>
+</script><script src="https://dvoltty.github.io/dvoltty-creative-studio/site-features.js" defer></script>
+</body></html>
