@@ -1,6 +1,7 @@
 (function () {
   "use strict";
   const SITE_KEY = (location.pathname.split("/").filter(Boolean)[0] || location.host).replace(/[^a-z0-9_-]/gi, "_");
+  const IS_DVOLTTY_STUDIO = location.pathname.split("/").filter(Boolean)[0] === "dvoltty-creative-studio";
   const CONSENT_KEY = "site_cookie_consent_v1_" + SITE_KEY;
   const readConsent = () => {
     try {
@@ -42,23 +43,23 @@
       "<button type='button' id='site-cookie-settings'>Cookie settings</button>",
       "<div id='site-cookie-modal' hidden><div class='site-cookie-panel' role='dialog' aria-modal='true' aria-labelledby='site-cookie-title'><h2 id='site-cookie-title'>Cookie settings</h2><p>Choose which optional cookies this website may use. Essential storage is always active for core site features and remembering your choice.</p><div class='site-cookie-option'><span><b>Essential</b><small>Required for security and core site features.</small></span><input type='checkbox' checked disabled aria-label='Essential cookies always active'></div><label class='site-cookie-option'><span><b>Analytics</b><small>Helps us understand website usage.</small></span><input id='site-cookie-analytics' type='checkbox'></label><label class='site-cookie-option'><span><b>Marketing</b><small>Allows relevant campaign and advertising tools.</small></span><input id='site-cookie-marketing' type='checkbox'></label><div class='site-cookie-modal-actions'><button type='button' id='site-cookie-cancel'>Cancel</button><button type='button' class='site-cookie-save' id='site-cookie-save'>Save preferences</button></div></div></div>",
       "<aside id='site-install-app' role='dialog' aria-label='Install this website as an app' aria-live='polite' hidden><div class='site-install-copy'><strong>Install this app</strong><span>Open this website faster from your home screen.</span></div><div class='site-install-actions'><button type='button' id='site-install-action'>Install</button><button type='button' id='site-install-dismiss' aria-label='Dismiss install invitation'>×</button></div></aside>",
-      "<aside id='site-update-notice' role='status' aria-live='polite' hidden><span><strong>Website update available</strong><small>A newer version is ready.</small></span><button type='button' id='site-update-now'>Refresh</button><button type='button' id='site-update-dismiss' aria-label='Dismiss update notice'>×</button></aside>"
     ].join("");
     document.body.insertAdjacentHTML("beforeend", ui);
 
     const style = document.createElement("style");
     style.textContent = [
-      "#site-install-app,#site-update-notice{position:fixed;z-index:100001;right:18px;bottom:18px;box-sizing:border-box;width:min(350px,calc(100vw - 36px));padding:14px 15px;background:#fff;color:#172033;border:1px solid #dce3ed;border-radius:16px;box-shadow:0 14px 42px #07162d30;font:inherit;display:flex;align-items:center;gap:12px}",
-      "#site-install-app[hidden],#site-update-notice[hidden]{display:none}",
-      ".site-install-copy,#site-update-notice>span{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}",
-      ".site-install-copy strong,#site-update-notice strong{font-size:13px;color:#172033}",
-      ".site-install-copy span,#site-update-notice small{font-size:11px;line-height:1.45;color:#617087}",
+      "#site-install-app{position:fixed;z-index:100001;right:18px;bottom:18px;box-sizing:border-box;width:min(350px,calc(100vw - 36px));padding:14px 15px;background:#fff;color:#172033;border:1px solid #dce3ed;border-radius:16px;box-shadow:0 14px 42px #07162d30;font:inherit;display:flex;align-items:center;gap:12px}",
+      "#site-install-app[hidden],#site-refresh-button[hidden]{display:none!important}",
+      ".site-install-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}",
+      ".site-install-copy strong{font-size:13px;color:#172033}",
+      ".site-install-copy span{font-size:11px;line-height:1.45;color:#617087}",
       ".site-install-actions{display:flex;align-items:center;gap:5px}",
-      "#site-install-action,#site-update-now{border:0;border-radius:9px;padding:9px 12px;background:#174ea6;color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer}",
-      "#site-install-dismiss,#site-update-dismiss{border:0;background:transparent;color:#66758b;font-size:20px;line-height:1;padding:5px;cursor:pointer}",
-      "#site-update-notice{bottom:82px}",
+      "#site-install-action{border:0;border-radius:9px;padding:9px 12px;background:#174ea6;color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer}",
+      "#site-refresh-button{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:100002;border:0;border-radius:999px;padding:13px 30px;background:#174ea6;color:#fff;box-shadow:0 14px 42px #07162d45;font:inherit;font-size:14px;font-weight:800;cursor:pointer}",
+      "#site-refresh-button:disabled{opacity:.65;cursor:wait}",
+      "#site-install-dismiss{border:0;background:transparent;color:#66758b;font-size:20px;line-height:1;padding:5px;cursor:pointer}",
       "#site-cookie-banner,#site-cookie-settings,#site-cookie-modal{font-family:inherit;box-sizing:border-box}",
-      "@media(max-width:600px){#site-install-app,#site-update-notice{right:10px;width:calc(100vw - 20px);bottom:10px;padding:12px}#site-update-notice{bottom:72px}}"
+      "@media(max-width:600px){#site-install-app{right:10px;width:calc(100vw - 20px);bottom:10px;padding:12px}#site-refresh-button{max-width:calc(100vw - 32px)}}"
     ].join("");
     document.head.appendChild(style);
 
@@ -89,7 +90,8 @@
     const refresh = document.createElement("button");
     refresh.type = "button"; refresh.id = "site-refresh-button";
     refresh.setAttribute("aria-label", "Refresh this page"); refresh.title = "Refresh this page";
-    refresh.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.7-2L20 12M4 12l2.7 5a7 7 0 0 0 11.7-2"/></svg>';
+    refresh.textContent = "Refresh";
+    refresh.hidden = true;
     document.body.appendChild(refresh);
     refresh.addEventListener("click", () => { refresh.disabled = true; window.location.reload(); });
 
@@ -120,40 +122,38 @@
       }
     });
 
-    const updateNotice = $("site-update-notice");
     let updateWorker = null, reloadAfterUpdate = false;
-    const showUpdate = worker => {
-      if (!worker || !navigator.serviceWorker.controller) return;
-      updateWorker = worker; updateNotice.hidden = false;
-    };
-    $("site-update-dismiss").addEventListener("click", () => { updateNotice.hidden = true; });
-    $("site-update-now").addEventListener("click", () => {
-      if (!updateWorker) return;
-      reloadAfterUpdate = true;
-      updateWorker.postMessage({ type: "SKIP_WAITING" });
+    const showUpdate = worker => { updateWorker = worker || null; refresh.hidden = IS_DVOLTTY_STUDIO; };
+    refresh.addEventListener("click", () => {
+      refresh.disabled = true; reloadAfterUpdate = true;
+      if (updateWorker) updateWorker.postMessage({ type: "SKIP_WAITING" });
+      else window.location.reload();
     });
-    if ("serviceWorker" in navigator && location.protocol === "https:") {
+    if (!IS_DVOLTTY_STUDIO && "serviceWorker" in navigator && location.protocol === "https:") {
       navigator.serviceWorker.register("./sw.js", { scope: "./" }).then(registration => {
         const checkWaiting = () => { if (registration.waiting) showUpdate(registration.waiting); };
         checkWaiting();
         registration.addEventListener("updatefound", () => {
           const worker = registration.installing;
-          if (!worker) return;
-          worker.addEventListener("statechange", () => {
+          if (worker) worker.addEventListener("statechange", () => {
             if (worker.state === "installed" && navigator.serviceWorker.controller) checkWaiting();
           });
         });
+        let pageFingerprint = null;
+        const fingerprint = value => { let hash = 2166136261; for (let i=0;i<value.length;i++) hash=Math.imul(hash^value.charCodeAt(i),16777619); return (hash>>>0).toString(16); };
         const checkForUpdates = () => {
-          if (document.visibilityState === "visible") registration.update().then(checkWaiting).catch(() => {});
+          if (document.visibilityState !== "visible") return;
+          registration.update().then(checkWaiting).catch(() => {});
+          fetch("./index.html?__site_update_check="+Date.now(),{cache:"no-store"}).then(x=>x.ok?x.text():"").then(content=>{
+            if(!content)return; const next=fingerprint(content);
+            if(pageFingerprint===null)pageFingerprint=next;
+            else if(next!==pageFingerprint)showUpdate(registration.waiting||null);
+          }).catch(()=>{});
         };
-        window.setInterval(checkForUpdates, 5 * 60 * 1000);
-        document.addEventListener("visibilitychange", () => {
-          if (document.visibilityState === "visible") checkForUpdates();
-        });
-      }).catch(() => {});
-      navigator.serviceWorker.addEventListener("controllerchange", () => {
-        if (reloadAfterUpdate) window.location.reload();
-      });
+        checkForUpdates(); window.setInterval(checkForUpdates,300000);
+        document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkForUpdates();});
+      }).catch(()=>{});
+      navigator.serviceWorker.addEventListener("controllerchange",()=>{if(reloadAfterUpdate)window.location.reload();});
     }
   };
 
