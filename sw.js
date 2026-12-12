@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "dimatree-";
-const CACHE_NAME = CACHE_PREFIX + "v3";
+const CACHE_NAME = CACHE_PREFIX + "v4";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./app-icon.svg", "./assets/dima-trees-mark.svg", "./site-features.js"];
 self.addEventListener("install", event => { event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)).catch(() => {})); });
 self.addEventListener("message", event => { if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting(); });
