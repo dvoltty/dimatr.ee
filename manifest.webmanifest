@@ -1,12 +1,12 @@
 {
-  "name": "DIMA TREES",
+  "name": "DIMA TREES — Digital Ecosystem",
   "short_name": "DIMA TREES",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#176d5a",
-  "description": "DIMA TREES website app",
+  "background_color": "#061127",
+  "theme_color": "#07152f",
+  "description": "The official directory and ecosystem hub connecting DIMA digital platforms.",
   "icons": [
     {
       "src": "./app-icon.svg",
