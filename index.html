@@ -186,7 +186,7 @@ $("toTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"
 $("year").textContent=new Date().getFullYear();
 if(matchMedia("(prefers-color-scheme: light)").addEventListener){matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{if((localStorage.getItem("dimaTreesTheme")||"system")==="system")setTheme("system")})}
 </script>
-<script src="./site-features.js" defer></script>
+<script src="./site-features.js?v=20261214-no-install1" defer></script>
 <script>if("serviceWorker"in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{}))}</script>
 <div id="dima-brand-splash" aria-label="Loading, by DIMA"><div><div class="dima-splash-mark">D</div><div class="dima-splash-caption">Welcome to the platform</div><div class="dima-splash-line"></div><div class="dima-splash-by">by DIMA</div></div></div><script>(function(){var s=document.getElementById('dima-brand-splash');if(!s)return;function hide(){s.classList.add('dima-done');setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},700)}if(document.readyState==='complete'){setTimeout(hide,650)}else{window.addEventListener('load',function(){setTimeout(hide,650)},{once:true});setTimeout(hide,4500)}})();</script>
 <style id="dima-pull-refresh-style">
