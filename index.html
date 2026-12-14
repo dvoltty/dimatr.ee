@@ -133,4 +133,49 @@ if(matchMedia("(prefers-color-scheme: light)").addEventListener){matchMedia("(pr
 </script>
 <script src="./site-features.js" defer></script>
 <script>if("serviceWorker"in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{}))}</script>
-<div id="dima-brand-splash" aria-label="Loading, by DIMA"><div><div class="dima-splash-mark">D</div><div class="dima-splash-caption">Welcome to the platform</div><div class="dima-splash-line"></div><div class="dima-splash-by">by DIMA</div></div></div><script>(function(){var s=document.getElementById('dima-brand-splash');if(!s)return;function hide(){s.classList.add('dima-done');setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},700)}if(document.readyState==='complete'){setTimeout(hide,650)}else{window.addEventListener('load',function(){setTimeout(hide,650)},{once:true});setTimeout(hide,4500)}})();</script></body></html>
+<div id="dima-brand-splash" aria-label="Loading, by DIMA"><div><div class="dima-splash-mark">D</div><div class="dima-splash-caption">Welcome to the platform</div><div class="dima-splash-line"></div><div class="dima-splash-by">by DIMA</div></div></div><script>(function(){var s=document.getElementById('dima-brand-splash');if(!s)return;function hide(){s.classList.add('dima-done');setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},700)}if(document.readyState==='complete'){setTimeout(hide,650)}else{window.addEventListener('load',function(){setTimeout(hide,650)},{once:true});setTimeout(hide,4500)}})();</script>
+<style id="dima-pull-refresh-style">
+#dima-pull-refresh-indicator{position:fixed;z-index:2147483647;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translate(-50%,-150%);opacity:0;pointer-events:none;background:#13233d;color:#fff;padding:10px 16px;border-radius:999px;font:600 13px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 5px 22px #0003;transition:transform .16s ease,opacity .16s ease;white-space:nowrap}
+#dima-pull-refresh-indicator.dima-visible{transform:translate(-50%,0);opacity:1}
+</style>
+<div id="dima-pull-refresh-indicator" role="status" aria-live="polite">↓ Pull down to refresh</div>
+<script id="dima-pull-refresh-script">
+(function(){
+ if(window.__dimaPullRefreshInstalled)return;
+ window.__dimaPullRefreshInstalled=true;
+ var startY=0,pulling=false,threshold=88,indicator=document.getElementById('dima-pull-refresh-indicator');
+ function atTop(){return (window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0)<=0;}
+ function editable(el){return !!(el&&el.closest&&el.closest('input,textarea,select,[contenteditable="true"]'));}
+ document.addEventListener('touchstart',function(e){
+  if(!e.touches||e.touches.length!==1||!atTop()||editable(e.target))return;
+  startY=e.touches[0].clientY;pulling=false;
+ },{passive:true});
+ document.addEventListener('touchmove',function(e){
+  if(!startY||!e.touches||e.touches.length!==1||!atTop())return;
+  var delta=e.touches[0].clientY-startY;
+  if(delta>8){
+   pulling=true;
+   if(indicator){indicator.textContent=delta>=threshold?'↻ Release to refresh':'↓ Pull down to refresh';indicator.classList.add('dima-visible');}
+   if(e.cancelable)e.preventDefault();
+  }else if(delta<0){pulling=false;if(indicator)indicator.classList.remove('dima-visible');}
+ },{passive:false});
+ document.addEventListener('touchend',function(){
+  if(pulling&&startY){
+   if(indicator)indicator.textContent='↻ Refreshing…';
+   if(startY>0){var y=window.__dimaPullDistance||0;}
+   var shouldRefresh=window.__dimaPullReady===true;
+   // The last movement sets readiness; reset after handling.
+   if(shouldRefresh){setTimeout(function(){window.location.reload();},120);}
+   else if(indicator){indicator.classList.remove('dima-visible');}
+  }
+  startY=0;pulling=false;window.__dimaPullReady=false;
+ },{passive:true});
+ document.addEventListener('touchmove',function(e){
+  if(!startY||!e.touches||e.touches.length!==1||!atTop())return;
+  if(e.touches[0].clientY-startY>=threshold)window.__dimaPullReady=true;
+ },{passive:true});
+ document.addEventListener('touchcancel',function(){startY=0;pulling=false;window.__dimaPullReady=false;if(indicator)indicator.classList.remove('dima-visible');},{passive:true});
+})();
+</script>
+
+</body></html>
